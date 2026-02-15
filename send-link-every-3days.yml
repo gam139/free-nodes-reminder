@@ -1,0 +1,29 @@
+name: 每3天提醒FreeNodes地址
+
+on:
+  schedule:
+    - cron: '0 9 */3 * *'    # 每3天 北京时间下午5点左右执行一次（UTC+8）
+
+jobs:
+  send-email:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: 发送邮件提醒
+      uses: dawidd6/action-send-mail@v3
+      with:
+        server_address: smtp.163.com
+        server_port: 465
+        username: ${{ 18539674913@163.com }}          # 你的163邮箱账号（完整，例如 xxx@163.com）
+        password: ${{ MQtVvGQVSMRjYaBG }}          # 刚才申请的授权码（不是密码）
+        subject: FreeNodes免费节点地址更新提醒
+        to: 18539674913@163.com                          # 收件人，填你自己的163邮箱
+        from: GitHub提醒机器人 <${{ secrets.MAIL_USERNAME }}>
+        body: |
+          这是自动提醒邮件（每3天一次）
+
+          FreeNodes项目地址（每4小时更新免费v2ray/clash节点）：
+          https://github.com/shuaidaoya/FreeNodes
+
+          建议收藏或订阅项目，祝使用愉快～
+        content_type: text/plain
